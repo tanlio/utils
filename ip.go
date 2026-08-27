@@ -318,6 +318,7 @@ func GetIPCity(ip string) GetIPCityResponse {
 
 	param := make(map[string]any)
 	param["ip"] = ip
+	param["version"] = "2"
 
 	_, response, err := DefaultClient().RequestGet(context.Background(), http.MethodGet, uri, param, nil)
 	if err != nil {
