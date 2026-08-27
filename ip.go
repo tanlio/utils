@@ -317,6 +317,7 @@ func GetIPCity(ip string) GetIPCityResponse {
 
 	param := make(map[string]string)
 	param["ip"] = ip
+	param["version"] = "2"
 
 	_, response, err := RequestGet(http.MethodGet, uri, param, nil)
 	if err != nil {
