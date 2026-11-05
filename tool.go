@@ -2,99 +2,11 @@ package utils
 
 import (
 	"errors"
-	"github.com/shopspring/decimal"
 	"math"
 	"math/rand/v2"
 	"reflect"
 	"time"
 )
-
-//三目运算
-
-func IfInt(condition bool, trueInt int, falseInt int) int {
-	if condition {
-		return trueInt
-	} else {
-		return falseInt
-	}
-}
-
-func IfBool(condition bool, trueBool bool, falseBool bool) bool {
-	if condition {
-		return trueBool
-	} else {
-		return falseBool
-	}
-}
-
-func IfInt64(condition bool, trueInt64 int64, falseInt64 int64) int64 {
-	if condition {
-		return trueInt64
-	} else {
-		return falseInt64
-	}
-}
-
-func IfString(condition bool, trueString string, falseString string) string {
-	if condition {
-		return trueString
-	} else {
-		return falseString
-	}
-}
-
-func IfFloat64(condition bool, trueFloat64 float64, falseFloat64 float64) float64 {
-	if condition {
-		return trueFloat64
-	} else {
-		return falseFloat64
-	}
-}
-
-func If(condition bool, trueVal, falseVal interface{}) interface{} {
-	if condition {
-		return trueVal
-	}
-	return falseVal
-}
-
-func IfTernary(a bool, b, c interface{}) interface{} {
-	if a {
-		return b
-	}
-	return c
-}
-
-// 加法
-
-func FloatAdd(f1, f2 float64) float64 {
-	ff, _ := decimal.NewFromFloat(f1).Add(decimal.NewFromFloat(f2)).Float64()
-	return ff
-}
-
-// 减法
-
-func FloatSub(f1, f2 float64) float64 {
-	ff, _ := decimal.NewFromFloat(f1).Sub(decimal.NewFromFloat(f2)).Float64()
-	return ff
-}
-
-// 乘法
-
-func FloatMul(f1, f2 float64) float64 {
-	ff, _ := decimal.NewFromFloat(f1).Mul(decimal.NewFromFloat(f2)).Float64()
-	return ff
-}
-
-// 除法
-
-func FloatDiv(f1, f2 float64) float64 {
-	if f1 == 0 || f2 == 0 {
-		return 0
-	}
-	ff, _ := decimal.NewFromFloat(f1).Div(decimal.NewFromFloat(f2)).Float64()
-	return ff
-}
 
 func Timestamp2Str(timestamp int64, args ...interface{}) string {
 	if timestamp == 0 {

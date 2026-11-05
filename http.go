@@ -103,26 +103,33 @@ func RequestFile(method, uri string, param map[string]string, fileFieldName stri
 	client := pickHTTPClient(args...)
 
 	buf := &bytes.Buffer{}
-	bw := multipart.NewWriter(buf)
-
-	for k, v := range param {
-		if err := bw.WriteField(k, v); err != nil {
+	contentType := "application/octet-stream"
+	if file != nil && fileFieldName == "" {
+		if _, err := io.Copy(buf, file); err != nil {
 			return 0, nil, err
 		}
-	}
+	} else {
+		bw := multipart.NewWriter(buf)
+		for k, v := range param {
+			if err := bw.WriteField(k, v); err != nil {
+				return 0, nil, err
+			}
+		}
 
-	if file != nil && fileFieldName != "" {
-		fw, err := bw.CreateFormFile(fileFieldName, filepath.Base(file.Name()))
-		if err != nil {
+		if file != nil {
+			fw, err := bw.CreateFormFile(fileFieldName, filepath.Base(file.Name()))
+			if err != nil {
+				return 0, nil, err
+			}
+			if _, err = io.Copy(fw, file); err != nil {
+				return 0, nil, err
+			}
+		}
+
+		if err := bw.Close(); err != nil {
 			return 0, nil, err
 		}
-		if _, err = io.Copy(fw, file); err != nil {
-			return 0, nil, err
-		}
-	}
-
-	if err := bw.Close(); err != nil {
-		return 0, nil, err
+		contentType = bw.FormDataContentType()
 	}
 
 	req, err := http.NewRequest(method, uri, buf)
@@ -131,7 +138,7 @@ func RequestFile(method, uri string, param map[string]string, fileFieldName stri
 	}
 
 	req.Header.Set("User-Agent", defaultUserAgent)
-	req.Header.Set("Content-Type", bw.FormDataContentType())
+	req.Header.Set("Content-Type", contentType)
 	for k, v := range header {
 		req.Header.Set(k, v)
 	}
