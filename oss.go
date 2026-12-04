@@ -137,19 +137,23 @@ type signHeader struct {
 	Value string `json:"value"` //header value
 }
 type AwsSignResponse struct {
-	FileUrl   string       `json:"file_url"`   //文件地址
-	UploadUrl string       `json:"upload_url"` //上传地址
-	Header    []signHeader `json:"header"`     //header
+	Code int    `json:"code"`
+	Msg  string `json:"msg"`
+	Data struct {
+		FileURL   string       `json:"file_url"`   //文件地址
+		UploadURL string       `json:"upload_url"` //上传地址
+		Header    []signHeader `json:"header"`     //header
+	}
 }
 
-func (AllSign) AwsSign(folderName, fileName, suffix, fileMd5 string) (AwsSignResponse, error) {
+func (AllSign) AwsSign(folderName, fileName, fileExt, fileMd5 string) (AwsSignResponse, error) {
 	uri := IfString(runtime.GOOS == "linux", "http://oss:8080", "http://127.0.0.1:28080")
 	uri += "/api/oss/aws-sign"
 
 	param := make(map[string]any)
 	param["folder_name"] = folderName
 	param["file_name"] = fileName
-	param["suffix"] = suffix
+	param["file_ext"] = fileExt
 	param["file_md5"] = fileMd5
 	_, response, err := DefaultClient().RequestGet(context.Background(), http.MethodGet, uri, param, nil)
 	if err != nil {
