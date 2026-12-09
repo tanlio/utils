@@ -83,7 +83,7 @@ func newTransport(insecure bool) *http.Transport {
 		MaxIdleConns:          100,
 		MaxIdleConnsPerHost:   10,
 		TLSHandshakeTimeout:   10 * time.Second,
-		ResponseHeaderTimeout: 15 * time.Second,
+		ResponseHeaderTimeout: 0,
 		ExpectContinueTimeout: 1 * time.Second,
 	}
 	if insecure {
